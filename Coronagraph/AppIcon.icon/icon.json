@@ -1,0 +1,20 @@
+{
+  "fill" : {
+    "solid" : "extended-srgb:0.94510,0.94902,0.95294,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "Pulse.svg",
+          "name" : "Pulse"
+        }
+      ]
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "macOS"
+    ]
+  }
+}

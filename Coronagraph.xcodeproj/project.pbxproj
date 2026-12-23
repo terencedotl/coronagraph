@@ -1,0 +1,1414 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DC2300000000000000000032 /* SECURITY.md in Resources */ = {isa = PBXBuildFile; fileRef = DC2300000000000000000030 /* SECURITY.md */; };
+		DC2300000000000000000031 /* SECURITY.md in Resources */ = {isa = PBXBuildFile; fileRef = DC2300000000000000000030 /* SECURITY.md */; };
+		DC2300000000000000000022 /* PRIVACY.md in Resources */ = {isa = PBXBuildFile; fileRef = DC2300000000000000000020 /* PRIVACY.md */; };
+		DC2300000000000000000021 /* PRIVACY.md in Resources */ = {isa = PBXBuildFile; fileRef = DC2300000000000000000020 /* PRIVACY.md */; };
+		DC2300000000000000000012 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = DC2300000000000000000010 /* THIRD_PARTY_NOTICES.md */; };
+		DC2300000000000000000011 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = DC2300000000000000000010 /* THIRD_PARTY_NOTICES.md */; };
+		DC2300000000000000000002 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = DC2300000000000000000000 /* LICENSE */; };
+		DC2300000000000000000001 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = DC2300000000000000000000 /* LICENSE */; };
+		7B504C5300000000000000D2 /* LocalAPI.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C5300000000000000D0 /* LocalAPI.swift */;
+		};
+		7B504C5300000000000000D3 /* Query.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C5300000000000000D1 /* Query.swift */;
+		};
+		7B504C5300000000000000D4 /* LocalAPI.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C5300000000000000D0 /* LocalAPI.swift */;
+		};
+		7B504C5300000000000000D5 /* Query.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C5300000000000000D1 /* Query.swift */;
+		};
+		7B504C53000000000000007B /* ChronoPicker in Frameworks */ = {
+			"isa" = "PBXBuildFile";
+			"productRef" = 7B504C530000000000000079 /* ChronoPicker */;
+		};
+		7B504C53000000000000007C /* ChronoPicker in Frameworks */ = {
+			"isa" = "PBXBuildFile";
+			"productRef" = 7B504C53000000000000007A /* ChronoPicker */;
+		};
+		7B504C530000000000000080 /* ChronoPicker-LICENSE.txt in Resources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000007F /* ChronoPicker-LICENSE.txt */;
+		};
+		7B504C530000000000000081 /* ChronoPicker-LICENSE.txt in Resources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000007F /* ChronoPicker-LICENSE.txt */;
+		};
+		7B504C530000000000000070 /* HardwareDetails.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000006F /* HardwareDetails.swift */;
+		};
+		7B504C530000000000000073 /* StatisticsWindow.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000072 /* StatisticsWindow.swift */;
+		};
+		CE1200000000000000000410 /* StorageUtilities.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000400 /* StorageUtilities.swift */;
+		};
+		CE1200000000000000000510 /* LiveMemoryProcesses.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000500 /* LiveMemoryProcesses.swift */;
+		};
+		CE1200000000000000000E10 /* AIUsageAnalytics.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000E00 /* AIUsageAnalytics.swift */;
+		};
+		CE1200000000000000000F10 /* AIUsageAnalyticsPanel.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000F00 /* AIUsageAnalyticsPanel.swift */;
+		};
+		CE1200000000000000001010 /* AIAccountClient.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000001000 /* AIAccountClient.swift */;
+		};
+		DD2900000000000000001010 /* KeychainSecret.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = DD2900000000000000001000 /* KeychainSecret.swift */;
+		};
+		CE1200000000000000000810 /* AIAgentDiscovery.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000800 /* AIAgentDiscovery.swift */;
+		};
+		CE1200000000000000000710 /* CodexQuotaClient.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000700 /* CodexQuotaClient.swift */;
+		};
+		CE1200000000000000000210 /* WorkspaceTools.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000200 /* WorkspaceTools.swift */;
+		};
+		CE1200000000000000000110 /* UsageSessions.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000100 /* UsageSessions.swift */;
+		};
+		CE1200000000000000000010 /* AIUsageSnapshot.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000000 /* AIUsageSnapshot.swift */;
+		};
+		7B504C530000000000000071 /* HardwareDetails.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000006F /* HardwareDetails.swift */;
+		};
+		7B504C530000000000000074 /* StatisticsWindow.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000072 /* StatisticsWindow.swift */;
+		};
+		CE1200000000000000000420 /* StorageUtilities.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000400 /* StorageUtilities.swift */;
+		};
+		CE1200000000000000000520 /* LiveMemoryProcesses.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000500 /* LiveMemoryProcesses.swift */;
+		};
+		CE1200000000000000000E20 /* AIUsageAnalytics.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000E00 /* AIUsageAnalytics.swift */;
+		};
+		CE1200000000000000000F20 /* AIUsageAnalyticsPanel.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000F00 /* AIUsageAnalyticsPanel.swift */;
+		};
+		CE1200000000000000001020 /* AIAccountClient.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000001000 /* AIAccountClient.swift */;
+		};
+		DD2900000000000000001020 /* KeychainSecret.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = DD2900000000000000001000 /* KeychainSecret.swift */;
+		};
+		CE1200000000000000000820 /* AIAgentDiscovery.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000800 /* AIAgentDiscovery.swift */;
+		};
+		CE1200000000000000000720 /* CodexQuotaClient.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000700 /* CodexQuotaClient.swift */;
+		};
+		CE1200000000000000000220 /* WorkspaceTools.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000200 /* WorkspaceTools.swift */;
+		};
+		CE1200000000000000000120 /* UsageSessions.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000100 /* UsageSessions.swift */;
+		};
+		CE1200000000000000000020 /* AIUsageSnapshot.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000000 /* AIUsageSnapshot.swift */;
+		};
+		7B504C53000000000000001D /* Dashboard.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000001 /* Dashboard.swift */;
+		};
+		7B504C53000000000000001E /* HistoryDatabase.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000002 /* HistoryDatabase.swift */;
+		};
+		7B504C53000000000000001F /* LiveActivity.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000003 /* LiveActivity.swift */;
+		};
+		7B504C530000000000000020 /* Metrics.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000004 /* Metrics.swift */;
+		};
+		7B504C530000000000000021 /* Mihomo.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000005 /* Mihomo.swift */;
+		};
+		7B504C530000000000000022 /* Monitor.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000006 /* Monitor.swift */;
+		};
+		7B504C530000000000000023 /* ProcessTraffic.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000007 /* ProcessTraffic.swift */;
+		};
+		7B504C530000000000000024 /* CoronagraphApp.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000008 /* CoronagraphApp.swift */;
+		};
+		7B504C530000000000000025 /* SystemSampler.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000009 /* SystemSampler.swift */;
+		};
+		7B504C530000000000000026 /* MonitorActivityData.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000000A /* MonitorActivityData.swift */;
+		};
+		7B504C53000000000000002C /* MonitorWidget.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000000B /* MonitorWidget.swift */;
+		};
+		7B504C53000000000000002D /* MonitorActivityData.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000000A /* MonitorActivityData.swift */;
+		};
+		7B504C530000000000000035 /* CoronagraphActivity.appex in Embed App Extensions */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000015 /* CoronagraphActivity.appex */;
+			"settings" = {
+				"ATTRIBUTES" = (
+					"RemoveHeadersOnCopy",
+				);
+			};
+		};
+		7B504C530000000000000037 /* Dashboard.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000001 /* Dashboard.swift */;
+		};
+		7B504C530000000000000038 /* HistoryDatabase.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000002 /* HistoryDatabase.swift */;
+		};
+		7B504C530000000000000039 /* LiveActivity.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000003 /* LiveActivity.swift */;
+		};
+		7B504C53000000000000003A /* Metrics.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000004 /* Metrics.swift */;
+		};
+		7B504C53000000000000003B /* Mihomo.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000005 /* Mihomo.swift */;
+		};
+		7B504C53000000000000003C /* Monitor.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000006 /* Monitor.swift */;
+		};
+		7B504C53000000000000003D /* ProcessTraffic.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000007 /* ProcessTraffic.swift */;
+		};
+		7B504C53000000000000003E /* CoronagraphApp.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000008 /* CoronagraphApp.swift */;
+		};
+		7B504C53000000000000003F /* SystemSampler.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000009 /* SystemSampler.swift */;
+		};
+		7B504C530000000000000040 /* MonitorActivityData.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000000A /* MonitorActivityData.swift */;
+		};
+		7B504C530000000000000046 /* Metrics.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000004 /* Metrics.swift */;
+		};
+		7B504C530000000000000047 /* HistoryDatabase.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000002 /* HistoryDatabase.swift */;
+		};
+		7B504C530000000000000048 /* Mihomo.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000005 /* Mihomo.swift */;
+		};
+		7B504C530000000000000049 /* ProcessTraffic.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000007 /* ProcessTraffic.swift */;
+		};
+		7B504C53000000000000004A /* TrafficTests.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000000C /* TrafficTests.swift */;
+		};
+		7B504C530000000000000065 /* ApplicationResources.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000060 /* ApplicationResources.swift */;
+		};
+		7B504C530000000000000066 /* ApplicationResources.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000060 /* ApplicationResources.swift */;
+		};
+		7B504C530000000000000067 /* ApplicationResources.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000060 /* ApplicationResources.swift */;
+		};
+		7B504C530000000000000068 /* ApplicationResourceTests.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000061 /* ApplicationResourceTests.swift */;
+		};
+		CE1200000000000000000610 /* StorageAndProcessTests.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000600 /* StorageAndProcessTests.swift */;
+		};
+		CE1200000000000000000310 /* UtilityPanelTests.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000300 /* UtilityPanelTests.swift */;
+		};
+		7B504C530000000000000069 /* Localizable.strings in Resources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000064 /* Localizable.strings */;
+		};
+		7B504C53000000000000006A /* Localizable.strings in Resources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000064 /* Localizable.strings */;
+		};
+		7B504C53000000000000006B /* Localizable.strings in Resources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000064 /* Localizable.strings */;
+		};
+		7B504C530000000000000076 /* AppIcon.icon in Resources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000075 /* AppIcon.icon */;
+		};
+		7B504C530000000000000077 /* AppIcon.icon in Resources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000075 /* AppIcon.icon */;
+		};
+		7B504C530000000000000082 /* Dashboard.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000001 /* Dashboard.swift */;
+		};
+		7B504C530000000000000083 /* HardwareDetails.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000006F /* HardwareDetails.swift */;
+		};
+		7B504C530000000000000084 /* Monitor.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000006 /* Monitor.swift */;
+		};
+		7B504C530000000000000085 /* LiveActivity.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000003 /* LiveActivity.swift */;
+		};
+		7B504C530000000000000086 /* SystemSampler.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000009 /* SystemSampler.swift */;
+		};
+		7B504C530000000000000087 /* MonitorActivityData.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000000A /* MonitorActivityData.swift */;
+		};
+		7B504C530000000000000088 /* StatisticsWindow.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C530000000000000072 /* StatisticsWindow.swift */;
+		};
+		CE1200000000000000000430 /* StorageUtilities.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000400 /* StorageUtilities.swift */;
+		};
+		CE1200000000000000000530 /* LiveMemoryProcesses.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000500 /* LiveMemoryProcesses.swift */;
+		};
+		CE1200000000000000000E30 /* AIUsageAnalytics.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000E00 /* AIUsageAnalytics.swift */;
+		};
+		CE1200000000000000000F30 /* AIUsageAnalyticsPanel.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000F00 /* AIUsageAnalyticsPanel.swift */;
+		};
+		CE1200000000000000001030 /* AIAccountClient.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000001000 /* AIAccountClient.swift */;
+		};
+		DD2900000000000000001030 /* KeychainSecret.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = DD2900000000000000001000 /* KeychainSecret.swift */;
+		};
+		CE1200000000000000000830 /* AIAgentDiscovery.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000800 /* AIAgentDiscovery.swift */;
+		};
+		CE1200000000000000000730 /* CodexQuotaClient.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000700 /* CodexQuotaClient.swift */;
+		};
+		CE1200000000000000000230 /* WorkspaceTools.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000200 /* WorkspaceTools.swift */;
+		};
+		CE1200000000000000000130 /* UsageSessions.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000100 /* UsageSessions.swift */;
+		};
+		CE1200000000000000000030 /* AIUsageSnapshot.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000000 /* AIUsageSnapshot.swift */;
+		};
+		7B504C530000000000000089 /* ChronoPicker in Frameworks */ = {
+			"isa" = "PBXBuildFile";
+			"productRef" = 7B504C53000000000000008A /* ChronoPicker */;
+		};
+		7B504C53000000000000008D /* TrafficAlerts.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000008C /* TrafficAlerts.swift */;
+		};
+		7B504C53000000000000008E /* TrafficAlerts.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000008C /* TrafficAlerts.swift */;
+		};
+		7B504C53000000000000008F /* TrafficAlerts.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = 7B504C53000000000000008C /* TrafficAlerts.swift */;
+		};
+		CE1200000000000000000D10 /* ResourceHistoryStorage.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000D00 /* ResourceHistoryStorage.swift */;
+		};
+		CE1200000000000000000D20 /* ResourceHistoryStorage.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000D00 /* ResourceHistoryStorage.swift */;
+		};
+		CE1200000000000000000D30 /* ResourceHistoryStorage.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = CE1200000000000000000D00 /* ResourceHistoryStorage.swift */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7B504C530000000000000033 /* CoronagraphActivity dependency */ = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = 7B504C53000000000000001C /* Project object */;
+			"proxyType" = "1";
+			"remoteGlobalIDString" = 7B504C530000000000000032 /* CoronagraphActivity */;
+			"remoteInfo" = "CoronagraphActivity";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7B504C530000000000000036 /* Embed App Extensions */ = {
+			"isa" = "PBXCopyFilesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"dstPath" = "";
+			"dstSubfolderSpec" = "13";
+			"files" = (
+				7B504C530000000000000035 /* CoronagraphActivity.appex in Embed App Extensions */,
+			);
+			"name" = "Embed App Extensions";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		DC2300000000000000000030 /* SECURITY.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "SECURITY.md"; sourceTree = "<group>"; };
+		DC2300000000000000000020 /* PRIVACY.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "PRIVACY.md"; sourceTree = "<group>"; };
+		DC2300000000000000000010 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "THIRD_PARTY_NOTICES.md"; sourceTree = "<group>"; };
+		DC2300000000000000000000 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE"; sourceTree = "<group>"; };
+		7B504C5300000000000000D0 /* LocalAPI.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "CLI/LocalAPI.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C5300000000000000D1 /* Query.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "CLI/Query.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C53000000000000007F /* ChronoPicker-LICENSE.txt */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "ChronoPicker-LICENSE.txt";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000072 /* StatisticsWindow.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "StatisticsWindow.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000400 /* StorageUtilities.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "StorageUtilities.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000500 /* LiveMemoryProcesses.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "LiveMemoryProcesses.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000E00 /* AIUsageAnalytics.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AIUsageAnalytics.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000F00 /* AIUsageAnalyticsPanel.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AIUsageAnalyticsPanel.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000001000 /* AIAccountClient.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AIAccountClient.swift";
+			"sourceTree" = "<group>";
+		};
+		DD2900000000000000001000 /* KeychainSecret.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "KeychainSecret.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000800 /* AIAgentDiscovery.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AIAgentDiscovery.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000700 /* CodexQuotaClient.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "CodexQuotaClient.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000200 /* WorkspaceTools.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WorkspaceTools.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000100 /* UsageSessions.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "UsageSessions.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000000 /* AIUsageSnapshot.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AIUsageSnapshot.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C53000000000000006F /* HardwareDetails.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "HardwareDetails.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000001 /* Dashboard.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Dashboard.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000002 /* HistoryDatabase.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "HistoryDatabase.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000003 /* LiveActivity.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "LiveActivity.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000004 /* Metrics.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Metrics.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000005 /* Mihomo.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Mihomo.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000006 /* Monitor.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Monitor.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000007 /* ProcessTraffic.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ProcessTraffic.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000008 /* CoronagraphApp.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "CoronagraphApp.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000009 /* SystemSampler.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "SystemSampler.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C53000000000000000A /* MonitorActivityData.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "MonitorActivityData.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C53000000000000000B /* MonitorWidget.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "MonitorWidget.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C53000000000000000C /* TrafficTests.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "TrafficTests.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C53000000000000000D /* Info.plist */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Info.plist";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000010 /* Info.plist */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Info.plist";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000011 /* Activity.entitlements */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.entitlements";
+			"path" = "Activity.entitlements";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000014 /* Coronagraph.app */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.application";
+			"path" = "Coronagraph.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		7B504C530000000000000015 /* CoronagraphActivity.appex */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.app-extension";
+			"path" = "CoronagraphActivity.appex";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		7B504C530000000000000016 /* CoronagraphTests.xctest */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.cfbundle";
+			"path" = "CoronagraphTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		7B504C530000000000000060 /* ApplicationResources.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ApplicationResources.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000061 /* ApplicationResourceTests.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ApplicationResourceTests.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000600 /* StorageAndProcessTests.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "StorageAndProcessTests.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000300 /* UtilityPanelTests.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "UtilityPanelTests.swift";
+			"sourceTree" = "<group>";
+		};
+		7B504C530000000000000062 /* en */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.strings";
+			"path" = "en.lproj/Localizable.strings";
+			"sourceTree" = "<group>";
+			"name" = "en";
+		};
+		7B504C530000000000000063 /* zh-Hans */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.strings";
+			"path" = "zh-Hans.lproj/Localizable.strings";
+			"sourceTree" = "<group>";
+			"name" = "zh-Hans";
+		};
+		5A405C660EF0CD911C0158B0 /* zh-Hant */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.strings";
+			"path" = "zh-Hant.lproj/Localizable.strings";
+			"sourceTree" = "<group>";
+			"name" = "zh-Hant";
+		};
+		5A405C660EF0CD911C0158B1 /* es */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.strings";
+			"path" = "es.lproj/Localizable.strings";
+			"sourceTree" = "<group>";
+			"name" = "es";
+		};
+		5A405C660EF0CD911C0158B2 /* ja */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.strings";
+			"path" = "ja.lproj/Localizable.strings";
+			"sourceTree" = "<group>";
+			"name" = "ja";
+		};
+		7B504C530000000000000075 /* AppIcon.icon */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.iconcomposer.icon";
+			"path" = "AppIcon.icon";
+			"sourceTree" = "<group>";
+		};
+		7B504C53000000000000008C /* TrafficAlerts.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "TrafficAlerts.swift";
+			"sourceTree" = "<group>";
+		};
+		CE1200000000000000000D00 /* ResourceHistoryStorage.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ResourceHistoryStorage.swift";
+			"sourceTree" = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7B504C53000000000000007D /* Frameworks */ = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C53000000000000007B /* ChronoPicker in Frameworks */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		7B504C53000000000000007E /* Frameworks */ = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C53000000000000007C /* ChronoPicker in Frameworks */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		7B504C53000000000000008B /* Frameworks */ = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C530000000000000089 /* ChronoPicker in Frameworks */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7B504C53000000000000000E /* Coronagraph */ = {
+			"isa" = "PBXGroup";
+			"children" = (
+				7B504C530000000000000001 /* Dashboard.swift */,
+				7B504C53000000000000008C /* TrafficAlerts.swift */,
+				7B504C53000000000000006F /* HardwareDetails.swift */,
+				7B504C530000000000000072 /* StatisticsWindow.swift */,
+				CE1200000000000000000400 /* StorageUtilities.swift */,
+				CE1200000000000000000500 /* LiveMemoryProcesses.swift */,
+				CE1200000000000000000E00 /* AIUsageAnalytics.swift */,
+				CE1200000000000000000F00 /* AIUsageAnalyticsPanel.swift */,
+				CE1200000000000000001000 /* AIAccountClient.swift */,
+				DD2900000000000000001000 /* KeychainSecret.swift */,
+				CE1200000000000000000800 /* AIAgentDiscovery.swift */,
+				CE1200000000000000000700 /* CodexQuotaClient.swift */,
+				CE1200000000000000000200 /* WorkspaceTools.swift */,
+				CE1200000000000000000100 /* UsageSessions.swift */,
+				CE1200000000000000000000 /* AIUsageSnapshot.swift */,
+				7B504C530000000000000060 /* ApplicationResources.swift */,
+				7B504C530000000000000002 /* HistoryDatabase.swift */,
+				CE1200000000000000000D00 /* ResourceHistoryStorage.swift */,
+				7B504C5300000000000000D0 /* LocalAPI.swift */,
+				7B504C5300000000000000D1 /* Query.swift */,
+				7B504C530000000000000003 /* LiveActivity.swift */,
+				7B504C530000000000000004 /* Metrics.swift */,
+				7B504C530000000000000005 /* Mihomo.swift */,
+				7B504C530000000000000006 /* Monitor.swift */,
+				7B504C530000000000000007 /* ProcessTraffic.swift */,
+				7B504C530000000000000008 /* CoronagraphApp.swift */,
+				7B504C530000000000000009 /* SystemSampler.swift */,
+				7B504C530000000000000075 /* AppIcon.icon */,
+				7B504C53000000000000000D /* Info.plist */,
+			);
+			"sourceTree" = "<group>";
+			"path" = "Coronagraph";
+		};
+		7B504C53000000000000000F /* Shared */ = {
+			"isa" = "PBXGroup";
+			"children" = (
+				7B504C53000000000000000A /* MonitorActivityData.swift */,
+				7B504C530000000000000064 /* Localizable.strings */,
+				7B504C53000000000000007F /* ChronoPicker-LICENSE.txt */,
+			);
+			"sourceTree" = "<group>";
+			"path" = "Shared";
+		};
+		7B504C530000000000000012 /* CoronagraphActivity */ = {
+			"isa" = "PBXGroup";
+			"children" = (
+				7B504C53000000000000000B /* MonitorWidget.swift */,
+				7B504C530000000000000010 /* Info.plist */,
+				7B504C530000000000000011 /* Activity.entitlements */,
+			);
+			"sourceTree" = "<group>";
+			"path" = "CoronagraphActivity";
+		};
+		7B504C530000000000000013 /* CoronagraphTests */ = {
+			"isa" = "PBXGroup";
+			"children" = (
+				7B504C53000000000000000C /* TrafficTests.swift */,
+				7B504C530000000000000061 /* ApplicationResourceTests.swift */,
+				CE1200000000000000000600 /* StorageAndProcessTests.swift */,
+				CE1200000000000000000300 /* UtilityPanelTests.swift */,
+			);
+			"sourceTree" = "<group>";
+			"path" = "CoronagraphTests";
+		};
+		7B504C530000000000000017 /* Products */ = {
+			"isa" = "PBXGroup";
+			"children" = (
+				7B504C530000000000000014 /* Coronagraph.app */,
+				7B504C530000000000000015 /* CoronagraphActivity.appex */,
+				7B504C530000000000000016 /* CoronagraphTests.xctest */,
+			);
+			"sourceTree" = "<group>";
+			"name" = "Products";
+		};
+		7B504C530000000000000018 /* Coronagraph */ = {
+			"isa" = "PBXGroup";
+			"children" = (
+				7B504C53000000000000000E /* Coronagraph */,
+				7B504C53000000000000000F /* Shared */,
+				DC2300000000000000000030 /* SECURITY.md */,
+				DC2300000000000000000020 /* PRIVACY.md */,
+				DC2300000000000000000010 /* THIRD_PARTY_NOTICES.md */,
+				DC2300000000000000000000 /* LICENSE */,
+				7B504C530000000000000012 /* CoronagraphActivity */,
+				7B504C530000000000000013 /* CoronagraphTests */,
+				7B504C530000000000000017 /* Products */,
+			);
+			"sourceTree" = "<group>";
+			"name" = "Coronagraph";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7B504C53000000000000002B /* Coronagraph */ = {
+			"isa" = "PBXNativeTarget";
+			"name" = "Coronagraph";
+			"productName" = "Coronagraph";
+			"productType" = "com.apple.product-type.application";
+			"buildConfigurationList" = 7B504C53000000000000002A /* Coronagraph */;
+			"buildPhases" = (
+				5A405C660EF0CD911C0158A0 /* Generate Versioned Info.plist */,
+				7B504C530000000000000027 /* Sources */,
+				7B504C53000000000000007D /* Frameworks */,
+				7B504C53000000000000006C /* Resources */,
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"packageProductDependencies" = (
+				7B504C530000000000000079 /* ChronoPicker */,
+			);
+			"productReference" = 7B504C530000000000000014 /* Coronagraph.app */;
+		};
+		7B504C530000000000000032 /* CoronagraphActivity */ = {
+			"isa" = "PBXNativeTarget";
+			"name" = "CoronagraphActivity";
+			"productName" = "CoronagraphActivity";
+			"productType" = "com.apple.product-type.app-extension";
+			"buildConfigurationList" = 7B504C530000000000000031 /* CoronagraphActivity */;
+			"buildPhases" = (
+				5A405C660EF0CD911C0158A1 /* Generate Versioned Info.plist */,
+				7B504C53000000000000002E /* Sources */,
+				7B504C53000000000000006D /* Resources */,
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"productReference" = 7B504C530000000000000015 /* CoronagraphActivity.appex */;
+		};
+		7B504C530000000000000045 /* Coronagraph with Live Activity */ = {
+			"isa" = "PBXNativeTarget";
+			"name" = "Coronagraph with Live Activity";
+			"productName" = "Coronagraph";
+			"productType" = "com.apple.product-type.application";
+			"buildConfigurationList" = 7B504C530000000000000044 /* Coronagraph with Live Activity */;
+			"buildPhases" = (
+				5A405C660EF0CD911C0158A2 /* Generate Versioned Info.plist */,
+				7B504C530000000000000041 /* Sources */,
+				7B504C53000000000000007E /* Frameworks */,
+				7B504C53000000000000006E /* Resources */,
+				7B504C530000000000000036 /* Embed App Extensions */,
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				7B504C530000000000000034 /* CoronagraphActivity dependency */,
+			);
+			"packageProductDependencies" = (
+				7B504C53000000000000007A /* ChronoPicker */,
+			);
+			"productReference" = 7B504C530000000000000014 /* Coronagraph.app */;
+		};
+		7B504C53000000000000004F /* CoronagraphTests */ = {
+			"isa" = "PBXNativeTarget";
+			"name" = "CoronagraphTests";
+			"productName" = "CoronagraphTests";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+			"buildConfigurationList" = 7B504C53000000000000004E /* CoronagraphTests */;
+			"buildPhases" = (
+				7B504C53000000000000004B /* Sources */,
+				7B504C53000000000000008B /* Frameworks */,
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"packageProductDependencies" = (
+				7B504C53000000000000008A /* ChronoPicker */,
+			);
+			"productReference" = 7B504C530000000000000016 /* CoronagraphTests.xctest */;
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7B504C53000000000000001C /* Project object */ = {
+			"isa" = "PBXProject";
+			"mainGroup" = 7B504C530000000000000018 /* Coronagraph */;
+			"productRefGroup" = 7B504C530000000000000017 /* Products */;
+			"compatibilityVersion" = "Xcode 15.0";
+			"developmentRegion" = "en";
+			"knownRegions" = (
+				"en",
+				"zh-Hans",
+				"zh-Hant",
+				"es",
+				"ja",
+				"Base",
+			);
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"buildConfigurationList" = 7B504C53000000000000001B /* Project */;
+			"packageReferences" = (
+				7B504C530000000000000078 /* XCRemoteSwiftPackageReference "ChronoPicker" */,
+			);
+			"attributes" = {
+				"BuildIndependentTargetsInParallel" = "YES";
+				"LastUpgradeCheck" = "2720";
+			};
+			"targets" = (
+				7B504C53000000000000002B /* Coronagraph */,
+				7B504C530000000000000045 /* Coronagraph with Live Activity */,
+				7B504C530000000000000032 /* CoronagraphActivity */,
+				7B504C53000000000000004F /* CoronagraphTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7B504C53000000000000006C /* Resources */ = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C530000000000000076 /* AppIcon.icon in Resources */,
+				7B504C530000000000000069 /* Localizable.strings in Resources */,
+				7B504C530000000000000080 /* ChronoPicker-LICENSE.txt in Resources */,
+				DC2300000000000000000031 /* SECURITY.md in Resources */,
+				DC2300000000000000000021 /* PRIVACY.md in Resources */,
+				DC2300000000000000000011 /* THIRD_PARTY_NOTICES.md in Resources */,
+				DC2300000000000000000001 /* LICENSE in Resources */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		7B504C53000000000000006D /* Resources */ = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C53000000000000006A /* Localizable.strings in Resources */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		7B504C53000000000000006E /* Resources */ = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C530000000000000077 /* AppIcon.icon in Resources */,
+				7B504C53000000000000006B /* Localizable.strings in Resources */,
+				7B504C530000000000000081 /* ChronoPicker-LICENSE.txt in Resources */,
+				DC2300000000000000000032 /* SECURITY.md in Resources */,
+				DC2300000000000000000022 /* PRIVACY.md in Resources */,
+				DC2300000000000000000012 /* THIRD_PARTY_NOTICES.md in Resources */,
+				DC2300000000000000000002 /* LICENSE in Resources */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5A405C660EF0CD911C0158A0 /* Generate Versioned Info.plist */ = {
+			"isa" = "PBXShellScriptBuildPhase";
+			"alwaysOutOfDate" = "1";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"inputPaths" = ("$(SRCROOT)/Coronagraph/Info.plist", "$(SRCROOT)/tools/version-info.sh");
+			"name" = "Generate Versioned Info.plist";
+			"outputPaths" = ("$(DERIVED_FILE_DIR)/Versioned-Info.plist");
+			"runOnlyForDeploymentPostprocessing" = "0";
+			"shellPath" = "/bin/sh";
+			"shellScript" = "/bin/sh \"$SCRIPT_INPUT_FILE_1\"\n";
+		};
+		5A405C660EF0CD911C0158A1 /* Generate Versioned Info.plist */ = {
+			"isa" = "PBXShellScriptBuildPhase";
+			"alwaysOutOfDate" = "1";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"inputPaths" = ("$(SRCROOT)/CoronagraphActivity/Info.plist", "$(SRCROOT)/tools/version-info.sh");
+			"name" = "Generate Versioned Info.plist";
+			"outputPaths" = ("$(DERIVED_FILE_DIR)/Versioned-Info.plist");
+			"runOnlyForDeploymentPostprocessing" = "0";
+			"shellPath" = "/bin/sh";
+			"shellScript" = "/bin/sh \"$SCRIPT_INPUT_FILE_1\"\n";
+		};
+		5A405C660EF0CD911C0158A2 /* Generate Versioned Info.plist */ = {
+			"isa" = "PBXShellScriptBuildPhase";
+			"alwaysOutOfDate" = "1";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"inputPaths" = ("$(SRCROOT)/Coronagraph/Info.plist", "$(SRCROOT)/tools/version-info.sh");
+			"name" = "Generate Versioned Info.plist";
+			"outputPaths" = ("$(DERIVED_FILE_DIR)/Versioned-Info.plist");
+			"runOnlyForDeploymentPostprocessing" = "0";
+			"shellPath" = "/bin/sh";
+			"shellScript" = "/bin/sh \"$SCRIPT_INPUT_FILE_1\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7B504C530000000000000027 /* Sources */ = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C53000000000000001D /* Dashboard.swift in Sources */,
+				7B504C53000000000000008D /* TrafficAlerts.swift in Sources */,
+				7B504C530000000000000070 /* HardwareDetails.swift in Sources */,
+				7B504C530000000000000073 /* StatisticsWindow.swift in Sources */,
+				CE1200000000000000000410 /* StorageUtilities.swift in Sources */,
+				CE1200000000000000000510 /* LiveMemoryProcesses.swift in Sources */,
+				CE1200000000000000000E10 /* AIUsageAnalytics.swift in Sources */,
+				CE1200000000000000000F10 /* AIUsageAnalyticsPanel.swift in Sources */,
+				CE1200000000000000001010 /* AIAccountClient.swift in Sources */,
+				DD2900000000000000001010 /* KeychainSecret.swift in Sources */,
+				CE1200000000000000000810 /* AIAgentDiscovery.swift in Sources */,
+				CE1200000000000000000710 /* CodexQuotaClient.swift in Sources */,
+				CE1200000000000000000210 /* WorkspaceTools.swift in Sources */,
+				CE1200000000000000000110 /* UsageSessions.swift in Sources */,
+				CE1200000000000000000010 /* AIUsageSnapshot.swift in Sources */,
+				7B504C53000000000000001E /* HistoryDatabase.swift in Sources */,
+				CE1200000000000000000D10 /* ResourceHistoryStorage.swift in Sources */,
+				7B504C5300000000000000D2 /* LocalAPI.swift in Sources */,
+				7B504C5300000000000000D3 /* Query.swift in Sources */,
+				7B504C53000000000000001F /* LiveActivity.swift in Sources */,
+				7B504C530000000000000020 /* Metrics.swift in Sources */,
+				7B504C530000000000000021 /* Mihomo.swift in Sources */,
+				7B504C530000000000000022 /* Monitor.swift in Sources */,
+				7B504C530000000000000023 /* ProcessTraffic.swift in Sources */,
+				7B504C530000000000000024 /* CoronagraphApp.swift in Sources */,
+				7B504C530000000000000025 /* SystemSampler.swift in Sources */,
+				7B504C530000000000000026 /* MonitorActivityData.swift in Sources */,
+				7B504C530000000000000065 /* ApplicationResources.swift in Sources */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		7B504C53000000000000002E /* Sources */ = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C53000000000000002C /* MonitorWidget.swift in Sources */,
+				7B504C53000000000000002D /* MonitorActivityData.swift in Sources */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		7B504C530000000000000041 /* Sources */ = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C530000000000000037 /* Dashboard.swift in Sources */,
+				7B504C53000000000000008E /* TrafficAlerts.swift in Sources */,
+				7B504C530000000000000071 /* HardwareDetails.swift in Sources */,
+				7B504C530000000000000074 /* StatisticsWindow.swift in Sources */,
+				CE1200000000000000000420 /* StorageUtilities.swift in Sources */,
+				CE1200000000000000000520 /* LiveMemoryProcesses.swift in Sources */,
+				CE1200000000000000000E20 /* AIUsageAnalytics.swift in Sources */,
+				CE1200000000000000000F20 /* AIUsageAnalyticsPanel.swift in Sources */,
+				CE1200000000000000001020 /* AIAccountClient.swift in Sources */,
+				DD2900000000000000001020 /* KeychainSecret.swift in Sources */,
+				CE1200000000000000000820 /* AIAgentDiscovery.swift in Sources */,
+				CE1200000000000000000720 /* CodexQuotaClient.swift in Sources */,
+				CE1200000000000000000220 /* WorkspaceTools.swift in Sources */,
+				CE1200000000000000000120 /* UsageSessions.swift in Sources */,
+				CE1200000000000000000020 /* AIUsageSnapshot.swift in Sources */,
+				7B504C530000000000000038 /* HistoryDatabase.swift in Sources */,
+				CE1200000000000000000D20 /* ResourceHistoryStorage.swift in Sources */,
+				7B504C5300000000000000D4 /* LocalAPI.swift in Sources */,
+				7B504C5300000000000000D5 /* Query.swift in Sources */,
+				7B504C530000000000000039 /* LiveActivity.swift in Sources */,
+				7B504C53000000000000003A /* Metrics.swift in Sources */,
+				7B504C53000000000000003B /* Mihomo.swift in Sources */,
+				7B504C53000000000000003C /* Monitor.swift in Sources */,
+				7B504C53000000000000003D /* ProcessTraffic.swift in Sources */,
+				7B504C53000000000000003E /* CoronagraphApp.swift in Sources */,
+				7B504C53000000000000003F /* SystemSampler.swift in Sources */,
+				7B504C530000000000000040 /* MonitorActivityData.swift in Sources */,
+				7B504C530000000000000066 /* ApplicationResources.swift in Sources */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		7B504C53000000000000004B /* Sources */ = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				7B504C530000000000000046 /* Metrics.swift in Sources */,
+				7B504C530000000000000047 /* HistoryDatabase.swift in Sources */,
+				CE1200000000000000000D30 /* ResourceHistoryStorage.swift in Sources */,
+				7B504C530000000000000048 /* Mihomo.swift in Sources */,
+				7B504C530000000000000049 /* ProcessTraffic.swift in Sources */,
+				7B504C53000000000000004A /* TrafficTests.swift in Sources */,
+				7B504C530000000000000067 /* ApplicationResources.swift in Sources */,
+				7B504C530000000000000068 /* ApplicationResourceTests.swift in Sources */,
+				CE1200000000000000000610 /* StorageAndProcessTests.swift in Sources */,
+				CE1200000000000000000310 /* UtilityPanelTests.swift in Sources */,
+				7B504C530000000000000082 /* Dashboard.swift in Sources */,
+				7B504C53000000000000008F /* TrafficAlerts.swift in Sources */,
+				7B504C530000000000000083 /* HardwareDetails.swift in Sources */,
+				7B504C530000000000000084 /* Monitor.swift in Sources */,
+				7B504C530000000000000085 /* LiveActivity.swift in Sources */,
+				7B504C530000000000000086 /* SystemSampler.swift in Sources */,
+				7B504C530000000000000087 /* MonitorActivityData.swift in Sources */,
+				7B504C530000000000000088 /* StatisticsWindow.swift in Sources */,
+				CE1200000000000000000430 /* StorageUtilities.swift in Sources */,
+				CE1200000000000000000530 /* LiveMemoryProcesses.swift in Sources */,
+				CE1200000000000000000E30 /* AIUsageAnalytics.swift in Sources */,
+				CE1200000000000000000F30 /* AIUsageAnalyticsPanel.swift in Sources */,
+				CE1200000000000000001030 /* AIAccountClient.swift in Sources */,
+				DD2900000000000000001030 /* KeychainSecret.swift in Sources */,
+				CE1200000000000000000830 /* AIAgentDiscovery.swift in Sources */,
+				CE1200000000000000000730 /* CodexQuotaClient.swift in Sources */,
+				CE1200000000000000000230 /* WorkspaceTools.swift in Sources */,
+				CE1200000000000000000130 /* UsageSessions.swift in Sources */,
+				CE1200000000000000000030 /* AIUsageSnapshot.swift in Sources */,
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7B504C530000000000000034 /* CoronagraphActivity dependency */ = {
+			"isa" = "PBXTargetDependency";
+			"target" = 7B504C530000000000000032 /* CoronagraphActivity */;
+			"targetProxy" = 7B504C530000000000000033 /* CoronagraphActivity dependency */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		7B504C530000000000000064 /* Localizable.strings */ = {
+			"isa" = "PBXVariantGroup";
+			"children" = (
+				7B504C530000000000000062 /* en */,
+				7B504C530000000000000063 /* zh-Hans */,
+				5A405C660EF0CD911C0158B0 /* zh-Hant */,
+				5A405C660EF0CD911C0158B1 /* es */,
+				5A405C660EF0CD911C0158B2 /* ja */,
+			);
+			"name" = "Localizable.strings";
+			"sourceTree" = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		7B504C530000000000000019 /* Project Debug */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SDKROOT" = "macosx";
+				"SUPPORTED_PLATFORMS" = "macosx";
+				"ARCHS" = "arm64";
+				"MACOSX_DEPLOYMENT_TARGET" = "26.0";
+				"SWIFT_VERSION" = "6.0";
+				"CODE_SIGN_IDENTITY" = "-";
+				"CODE_SIGN_STYLE" = "Manual";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "0.1.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+			};
+			"name" = "Debug";
+		};
+		7B504C53000000000000001A /* Project Release */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"SDKROOT" = "macosx";
+				"SUPPORTED_PLATFORMS" = "macosx";
+				"ARCHS" = "arm64";
+				"MACOSX_DEPLOYMENT_TARGET" = "26.0";
+				"SWIFT_VERSION" = "6.0";
+				"CODE_SIGN_IDENTITY" = "-";
+				"CODE_SIGN_STYLE" = "Manual";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "0.1.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+			};
+			"name" = "Release";
+		};
+		7B504C530000000000000028 /* Coronagraph Debug */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"PRODUCT_NAME" = "Coronagraph";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.yoonshi.PulseAtlas";
+				"INFOPLIST_FILE" = "$(DERIVED_FILE_DIR)/Versioned-Info.plist";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/../Frameworks";
+			};
+			"name" = "Debug";
+		};
+		7B504C530000000000000029 /* Coronagraph Release */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"PRODUCT_NAME" = "Coronagraph";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.yoonshi.PulseAtlas";
+				"INFOPLIST_FILE" = "$(DERIVED_FILE_DIR)/Versioned-Info.plist";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/../Frameworks";
+			};
+			"name" = "Release";
+		};
+		7B504C53000000000000002F /* CoronagraphActivity Debug */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"PRODUCT_NAME" = "CoronagraphActivity";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.yoonshi.PulseAtlas.Activity";
+				"MACOSX_DEPLOYMENT_TARGET" = "27.3";
+				"INFOPLIST_FILE" = "$(DERIVED_FILE_DIR)/Versioned-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "CoronagraphActivity/Activity.entitlements";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "PULSE_NATIVE_ACTIVITY";
+				"SKIP_INSTALL" = "YES";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+			};
+			"name" = "Debug";
+		};
+		7B504C530000000000000030 /* CoronagraphActivity Release */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"PRODUCT_NAME" = "CoronagraphActivity";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.yoonshi.PulseAtlas.Activity";
+				"MACOSX_DEPLOYMENT_TARGET" = "27.3";
+				"INFOPLIST_FILE" = "$(DERIVED_FILE_DIR)/Versioned-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "CoronagraphActivity/Activity.entitlements";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "PULSE_NATIVE_ACTIVITY";
+				"SKIP_INSTALL" = "YES";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+			};
+			"name" = "Release";
+		};
+		7B504C530000000000000042 /* Coronagraph with Live Activity Debug */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"PRODUCT_NAME" = "Coronagraph";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.yoonshi.PulseAtlas";
+				"INFOPLIST_FILE" = "$(DERIVED_FILE_DIR)/Versioned-Info.plist";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/../Frameworks";
+				"INFOPLIST_KEY_NSSupportsLiveActivities" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "PULSE_NATIVE_ACTIVITY";
+			};
+			"name" = "Debug";
+		};
+		7B504C530000000000000043 /* Coronagraph with Live Activity Release */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"PRODUCT_NAME" = "Coronagraph";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.yoonshi.PulseAtlas";
+				"INFOPLIST_FILE" = "$(DERIVED_FILE_DIR)/Versioned-Info.plist";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/../Frameworks";
+				"INFOPLIST_KEY_NSSupportsLiveActivities" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "PULSE_NATIVE_ACTIVITY";
+			};
+			"name" = "Release";
+		};
+		7B504C53000000000000004C /* CoronagraphTests Debug */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"PRODUCT_NAME" = "CoronagraphTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.yoonshi.PulseAtlas.Tests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SKIP_INSTALL" = "YES";
+			};
+			"name" = "Debug";
+		};
+		7B504C53000000000000004D /* CoronagraphTests Release */ = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"PRODUCT_NAME" = "CoronagraphTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.yoonshi.PulseAtlas.Tests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SKIP_INSTALL" = "YES";
+			};
+			"name" = "Release";
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7B504C53000000000000001B /* Project */ = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				7B504C530000000000000019 /* Project Debug */,
+				7B504C53000000000000001A /* Project Release */,
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		7B504C53000000000000002A /* Coronagraph */ = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				7B504C530000000000000028 /* Coronagraph Debug */,
+				7B504C530000000000000029 /* Coronagraph Release */,
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		7B504C530000000000000031 /* CoronagraphActivity */ = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				7B504C53000000000000002F /* CoronagraphActivity Debug */,
+				7B504C530000000000000030 /* CoronagraphActivity Release */,
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		7B504C530000000000000044 /* Coronagraph with Live Activity */ = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				7B504C530000000000000042 /* Coronagraph with Live Activity Debug */,
+				7B504C530000000000000043 /* Coronagraph with Live Activity Release */,
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		7B504C53000000000000004E /* CoronagraphTests */ = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				7B504C53000000000000004C /* CoronagraphTests Debug */,
+				7B504C53000000000000004D /* CoronagraphTests Release */,
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7B504C530000000000000078 /* XCRemoteSwiftPackageReference "ChronoPicker" */ = {
+			"isa" = "XCRemoteSwiftPackageReference";
+			"repositoryURL" = "https://github.com/Kn3cht/ChronoPicker.git";
+			"requirement" = {
+				"kind" = "exactVersion";
+				"version" = "2.0.1";
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7B504C530000000000000079 /* ChronoPicker */ = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = 7B504C530000000000000078 /* XCRemoteSwiftPackageReference "ChronoPicker" */;
+			"productName" = "ChronoPicker";
+		};
+		7B504C53000000000000007A /* ChronoPicker */ = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = 7B504C530000000000000078 /* XCRemoteSwiftPackageReference "ChronoPicker" */;
+			"productName" = "ChronoPicker";
+		};
+		7B504C53000000000000008A /* ChronoPicker */ = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = 7B504C530000000000000078 /* XCRemoteSwiftPackageReference "ChronoPicker" */;
+			"productName" = "ChronoPicker";
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7B504C53000000000000001C /* Project object */;
+}

@@ -1,0 +1,15 @@
+{
+  "originHash" : "439cf5e7de113862bbb63cb9d69243ed51b2b724e3248c5ba3aa41864711797b",
+  "pins" : [
+    {
+      "identity" : "chronopicker",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Kn3cht/ChronoPicker.git",
+      "state" : {
+        "revision" : "1936806e1f350d8124b4da12d1ada6acfc68aa0f",
+        "version" : "2.0.1"
+      }
+    }
+  ],
+  "version" : 3
+}

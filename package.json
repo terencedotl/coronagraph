@@ -1,0 +1,49 @@
+{
+  "name": "coronagraph",
+  "version": "0.1.0",
+  "description": "Menu bar monitoring app and command-line queries for Apple silicon Macs",
+  "license": "GPL-3.0-only",
+  "author": "Terence.L",
+  "homepage": "https://terencedotl.github.io/coronagraph/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/terencedotl/coronagraph.git"
+  },
+  "bugs": {
+    "url": "https://github.com/terencedotl/coronagraph/issues"
+  },
+  "bin": {
+    "coronagraph": "bin/coronagraph",
+    "coronagraph-install-gui": "tools/install-gui.mjs"
+  },
+  "files": [
+    "bin/coronagraph",
+    "docs/automation.md",
+    "bin/Coronagraph.zip",
+    "tools/install-gui.mjs",
+    "README_zh.md",
+    "SECURITY.md",
+    "PRIVACY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "Shared/ChronoPicker-LICENSE.txt",
+    "docs/storage-ai-usage.md"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "keywords": [
+    "macos",
+    "monitor",
+    "network",
+    "traffic",
+    "cli",
+    "apple-silicon",
+    "coronagraph"
+  ],
+  "scripts": {
+    "prepack": "bash tools/prepare-npm.sh"
+  }
+}
