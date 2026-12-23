@@ -2,20 +2,27 @@
 
 [简体中文](README_zh.md)
 
-Coronagraph is a menu bar system and network monitor for Apple silicon Macs. Live Details shows CPU, memory, GPU, battery, and network activity. The main window switches between live metrics and locally recorded history, with traffic broken down by app and destination.
+Coronagraph is a menu bar monitor for Apple silicon Macs. Track AI usage and estimated costs by session, check provider quotas, and review system activity over time. Explore network traffic by app or destination.
 
 ## Install
 
 Coronagraph requires an Apple silicon Mac running macOS 26 or later.
 
-Build from source or use a packaged npm tarball. This example uses a local 0.1.0 tarball. The first command installs the CLI and installer. Run the second command only if you want the GUI.
+Download the DMG or ZIP from [GitHub Releases](https://github.com/terencedotl/coronagraph/releases/latest) for the Mac app, or install the CLI from [npm](https://www.npmjs.com/package/coronagraph).
 
 ```sh
-npm install -g ./coronagraph-0.1.0.tgz
+npm install -g coronagraph
+```
+
+The npm package includes the Mac app. To install it, run this optional command separately.
+
+```sh
 coronagraph-install-gui
 ```
 
-The npm package includes the zipped app. Installing the package does not extract or launch the GUI. The optional command copies the app to `~/Applications/Coronagraph.app`. To choose a writable directory, use `coronagraph-install-gui /Applications`. The default checks both user and system Applications folders. Quit and back up an existing copy before upgrading. The installer refuses to overwrite an existing app. Removing the npm package leaves a separately installed app intact. Local self-signed builds are not notarized by Apple and macOS may block launch.
+The installer checks both Applications folders and copies the app to `~/Applications/Coronagraph.app`. Use `coronagraph-install-gui /Applications` to choose the system folder. The installer refuses to overwrite an existing copy. Quit and back up the app before upgrading. Uninstalling the npm package leaves the installed app in place.
+
+The Mac app is self-signed and has not been notarized by Apple. macOS may block the first launch.
 
 See [Script and Agent Integration](docs/automation.md) for CLI commands and the local HTTP API, and [Build and test](#build-and-test) for source builds.
 

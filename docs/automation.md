@@ -6,9 +6,16 @@ application traffic attribution and coverage calculations. Neither starts anothe
 
 ## Install the CLI
 
-The npm tarball includes the CLI and an optional GUI installer. Installing the tarball adds `coronagraph` and `coronagraph-install-gui` to the npm bin directory. Run the installer explicitly to copy the bundled app. See the [installation instructions](../README.md#install).
+Install the CLI from [npm](https://www.npmjs.com/package/coronagraph).
 
-Build the standalone executable with Xcode's Swift toolchain on an Apple silicon Mac running macOS 26 or later.
+```sh
+npm install -g coronagraph
+coronagraph --help
+```
+
+The Mac app is optional. See the [installation instructions](../README.md#install).
+
+Or build the standalone executable with Xcode's Swift toolchain on an Apple silicon Mac running macOS 26 or later.
 
 ```sh
 swift build -c release --scratch-path build/cli

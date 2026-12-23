@@ -2,20 +2,27 @@
 
 [English](README.md)
 
-Coronagraph 是一款面向 Apple 芯片 Mac 的菜单栏系统和网络监控工具。实时详情显示 CPU、内存、GPU、电池和网络活动。主窗口支持实时与统计切换，可按时间范围查看本地历史，并按应用和目标查看流量。
+Coronagraph 是一款面向 Apple 芯片 Mac 的菜单栏监控工具。你可以按会话查看 AI 用量和估算费用，跟踪服务商额度，按时间段查看系统资源变化，还能按应用或目标地址分析网络流量。
 
 ## 安装
 
 Coronagraph 需要装有 macOS 26 或更高版本的 Apple 芯片 Mac。
 
-可以从源码构建，也可以使用打包好的 npm 文件。下列示例使用本地 0.1.0 安装包。第一条命令安装 CLI 和 GUI 安装工具，第二条命令按需安装图形应用。
+从 [GitHub Releases](https://github.com/terencedotl/coronagraph/releases/latest) 下载 DMG 或 ZIP 安装图形应用，或使用 [npm](https://www.npmjs.com/package/coronagraph) 安装命令行工具。
 
 ```sh
-npm install -g ./coronagraph-0.1.0.tgz
+npm install -g coronagraph
+```
+
+npm 包内含图形应用，但不会自动安装或启动它。如需通过 npm 安装图形应用，请另行运行以下命令。
+
+```sh
 coronagraph-install-gui
 ```
 
-图形应用以 ZIP 形式随 npm 包提供，不会在安装 npm 包时自动解压或启动。手动运行安装工具后，应用会复制到 `~/Applications/Coronagraph.app`。可使用 `coronagraph-install-gui /Applications` 指定有写入权限的目标目录。默认安装会检查用户和系统的应用程序目录。升级前退出并备份已有应用，安装工具不会覆盖同名应用。卸载 npm 包不会删除独立安装的应用。本地自签名构建没有经过 Apple 公证，macOS 可能阻止打开。
+默认安装到 `~/Applications/Coronagraph.app`，并检查用户和系统的应用程序目录。可用 `coronagraph-install-gui /Applications` 指定系统应用程序目录。安装工具不会覆盖已有应用。升级前请先退出并备份已有应用。卸载 npm 包不会移除已安装的图形应用。
+
+当前版本使用本地自签名，未经过 Apple 公证，macOS 可能会阻止首次启动。
 
 CLI 命令与本地 HTTP API 见[脚本与 Agent 集成](docs/automation.md)，从源码构建见[构建与测试](#构建与测试)。
 
