@@ -1,6 +1,6 @@
 {
   "name": "coronagraph",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Menu bar monitoring app and command-line queries for Apple silicon Macs",
   "license": "GPL-3.0-only",
   "author": "Terence.L",

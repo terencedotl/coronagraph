@@ -866,7 +866,9 @@ final class Monitor {
         aiQuotaInFlight = nil
         aiQuotaManualRefreshInProgress = false
         switch service {
-        case .openCodeGo: aiQuotaReport?.accounts.openCodeGo = nil
+        case .openCodeGo:
+            aiQuotaReport?.accounts.openCodeGo = nil
+            aiQuotaReport?.accounts.cachedOpenCodeGo = nil
         case .deepSeek: aiQuotaReport?.accounts.deepSeek = nil
         }
         updatePlacement?()

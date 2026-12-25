@@ -116,7 +116,6 @@
 "实时" = "En directo";
 "已用内存" = "Memoria usada";
 "物理内存 %@" = "Memoria física %@";
-"整机 CPU 使用率" = "Uso total de CPU";
 "100% 表示一个 CPU 核心满载。" = "El 100% equivale a un núcleo de CPU a plena carga.";
 "App 的 CPU 功耗为采样期间的平均值。" = "La potencia de CPU por app es la media de la muestra.";
 "CPU 能耗为累计值。" = "La energía de CPU es acumulativa.";

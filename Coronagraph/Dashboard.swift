@@ -1084,7 +1084,7 @@ struct StatisticsView: View {
         case .memory: MemorySummary(monitor: monitor)
         case .cpu, .gpu:
             VStack(alignment: .leading, spacing: 5) {
-                Text(L10n.text(page == .cpu ? "整机 CPU 使用率" : "GPU 利用率")).font(.caption).foregroundStyle(.secondary)
+                Text(L10n.text(page == .cpu ? "CPU 使用率" : "GPU 利用率")).font(.caption).foregroundStyle(.secondary)
                 Text(MetricText.percent(page == .cpu ? monitor.hardware.cpu : monitor.hardware.gpu))
                     .font(Dashboard.valueFont).fixedSize()
             }

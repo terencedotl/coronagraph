@@ -116,7 +116,6 @@
 "实时" = "Live";
 "已用内存" = "Memory Used";
 "物理内存 %@" = "Physical Memory %@";
-"整机 CPU 使用率" = "Total CPU Usage";
 "100% 表示一个 CPU 核心满载。" = "100% represents one fully used CPU core.";
 "App 的 CPU 功耗为采样期间的平均值。" = "App CPU power is averaged over the sample.";
 "CPU 能耗为累计值。" = "CPU energy is cumulative.";

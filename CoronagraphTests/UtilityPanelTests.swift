@@ -481,8 +481,54 @@ final class UtilityPanelTests: XCTestCase {
         AIQuotaSnapshotCache.store(report, in: defaults)
         XCTAssertNil(defaults.data(forKey: AIQuotaSnapshotCache.defaultsKey))
         let previous = report
-        report.accounts.openCodeGo = .failure(.timedOut)
-        XCTAssertTrue(report.carryingForwardQuota(from: previous).subscriptionQuotaProviders.isEmpty)
+        for state in [AIAgentDiscovery.QuotaState.timedOut, .unavailable] {
+            let failed = AIAgentDiscovery.Report(
+                findings: report.findings, snapshot: report.snapshot, sessions: [],
+                refreshedAt: now.addingTimeInterval(60),
+                accounts: .init(openCodeGo: .failure(state), deepSeek: nil)
+            )
+            let cached = failed.carryingForwardQuota(from: previous)
+            XCTAssertEqual(cached.subscriptionQuotaGroups.map(\.provider), [.openCodeGo])
+            XCTAssertEqual(cached.subscriptionQuotaGroups.first?.state, state)
+            XCTAssertEqual(cached.subscriptionQuotaProviders.map(\.id), [go.id])
+            XCTAssertEqual(cached.subscriptionQuotaProviders.first?.observed, go.observed)
+            XCTAssertEqual(cached.subscriptionQuotaProviders.first?.windows.map(\.remaining), go.windows.map(\.remaining))
+            let readout = AIMenuBarFormatting.readout(
+                from: cached, configuration: .init(provider: .openCodeGo, window: .monthly),
+                enabled: true, now: now
+            )
+            XCTAssertTrue(readout.hasData)
+            XCTAssertEqual(readout.topText, "45%")
+            let automatic = AIMenuBarFormatting.readout(from: cached, configuration: .init(), enabled: true, now: now)
+            XCTAssertEqual(automatic.provider, .openCodeGo)
+            XCTAssertTrue(automatic.hasData)
+            AIQuotaSnapshotCache.store(cached, in: defaults)
+            XCTAssertNil(defaults.data(forKey: AIQuotaSnapshotCache.defaultsKey))
+
+            // Consecutive temporary failures keep the same in-memory reading.
+            let nextFailure = AIAgentDiscovery.Report(
+                findings: [], snapshot: .init(providers: []), sessions: [],
+                refreshedAt: now.addingTimeInterval(120),
+                accounts: .init(openCodeGo: .failure(state), deepSeek: nil)
+            )
+            let repeated = nextFailure.carryingForwardQuota(from: cached)
+            XCTAssertEqual(repeated.subscriptionQuotaProviders.map(\.id), [go.id])
+            XCTAssertEqual(repeated.subscriptionQuotaGroups.first?.state, state)
+        }
+        let invalidKey = AIAgentDiscovery.Report(
+            findings: [], snapshot: .init(providers: []), sessions: [], refreshedAt: now,
+            accounts: .init(openCodeGo: .failure(.invalidKey), deepSeek: nil)
+        )
+        XCTAssertTrue(invalidKey.carryingForwardQuota(from: previous).subscriptionQuotaProviders.isEmpty)
+        let timedOut = AIAgentDiscovery.Report(
+            findings: [], snapshot: .init(providers: []), sessions: [], refreshedAt: now,
+            accounts: .init(openCodeGo: .failure(.timedOut), deepSeek: nil)
+        )
+        let cached = timedOut.carryingForwardQuota(from: previous)
+        let recovered = report.carryingForwardQuota(from: cached)
+        XCTAssertNil(recovered.accounts.cachedOpenCodeGo)
+        XCTAssertEqual(recovered.subscriptionQuotaGroups.first?.state, .ready)
+        XCTAssertEqual(recovered.subscriptionQuotaProviders.map(\.id), [go.id])
         report.accounts.openCodeGo = nil
         XCTAssertTrue(report.hasAccountData)
         XCTAssertTrue(report.subscriptionQuotaGroups.isEmpty)
@@ -1746,6 +1792,60 @@ final class UtilityPanelTests: XCTestCase {
         XCTAssertEqual(agyExplicit.topText, "18%")
     }
 
+    func testAIMenuBarExplicitWeeklyWindowIsConsistentAcrossPinnedProviders() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        func bucket(_ id: String, _ name: String, _ provider: AIProvider,
+                    weekly: Double, fiveHour: Double) -> AIUsageSnapshot.Provider {
+            .init(id: id, name: name, provider: provider, observed: now, windows: [
+                .init(id: "weekly", label: "7d", minutes: 10_080, remaining: weekly,
+                      resets: now.addingTimeInterval(4 * 86_400)),
+                .init(id: "5h", label: "5h", minutes: 300, remaining: fiveHour,
+                      resets: now.addingTimeInterval(5 * 3600))
+            ], cards: nil, cardExpiry: nil, hasError: false)
+        }
+        let go = AIUsageSnapshot.Provider(id: "opencode-go", name: "OpenCode Go", provider: .openCodeGo,
+            observed: now, windows: [
+                .init(id: "rolling", label: "rolling", minutes: 300, remaining: 75,
+                      resets: now.addingTimeInterval(5 * 3600)),
+                .init(id: "weekly", label: "weekly", minutes: 10_080, remaining: 62,
+                      resets: now.addingTimeInterval(4 * 86_400)),
+                .init(id: "monthly", label: "monthly", minutes: nil, remaining: 90,
+                      resets: now.addingTimeInterval(20 * 86_400))
+            ], cards: nil, cardExpiry: nil, hasError: false)
+        let report = AIAgentDiscovery.Report(findings: [], snapshot: .init(providers: [
+            bucket("antigravity:Gemini Models", "Antigravity · Gemini Models", .antigravity, weekly: 96, fiveHour: 50),
+            bucket("antigravity:Claude and GPT models", "Antigravity · Claude and GPT models", .antigravity,
+                   weekly: 52, fiveHour: 100),
+            bucket("codex", "Codex", .openAI, weekly: 70, fiveHour: 90)
+        ]), sessions: [], refreshedAt: now, accounts: .init(openCodeGo: .success(go), deepSeek: nil))
+
+        let configurations: [(AIMenuBarConfiguration, String)] = [
+            (.init(provider: .antigravity, window: .weekly, topSlot: .remainingPercent, bottomSlot: .resetTime,
+                   bucketID: "antigravity:Gemini Models"), "96%"),
+            (.init(provider: .antigravity, window: .weekly, topSlot: .remainingPercent, bottomSlot: .resetTime,
+                   bucketID: "antigravity:Claude and GPT models"), "52%"),
+            (.init(provider: .openCodeGo, window: .weekly, topSlot: .remainingPercent, bottomSlot: .resetTime), "62%"),
+            (.init(provider: .openAI, window: .weekly, topSlot: .remainingPercent, bottomSlot: .resetTime), "70%")
+        ]
+        for (configuration, percent) in configurations {
+            let readout = AIMenuBarFormatting.readout(from: report, configuration: configuration,
+                                                      enabled: true, now: now)
+            XCTAssertEqual(readout.topText, percent)
+            XCTAssertEqual(readout.bottomText, "4d")
+            XCTAssertTrue(readout.accessibilitySummary.contains("7d"), readout.accessibilitySummary)
+        }
+
+        let auto = AIMenuBarFormatting.readout(
+            from: report,
+            configuration: .init(provider: .antigravity, window: .automatic,
+                                 topSlot: .remainingPercent, bottomSlot: .resetTime,
+                                 bucketID: "antigravity:Gemini Models"),
+            enabled: true, now: now
+        )
+        XCTAssertEqual(auto.topText, "50%")
+        XCTAssertEqual(auto.bottomText, "5h")
+    }
+
     private func quotaFixture(at now: Date, codex: Double = 72) -> AIAgentDiscovery.Report {
         func bucket(_ id: String, _ name: String, _ remaining: Double, _ minutes: Int) -> AIUsageSnapshot.Provider {
             let observed = now.addingTimeInterval(id == "claude-code" ? -3_900 : -120)
@@ -2085,7 +2185,7 @@ final class UtilityPanelTests: XCTestCase {
         var placementUpdates = 0
         fresh.updatePlacement = { placementUpdates += 1 }
         fresh.aiMenuBarProvider = .openAI
-        fresh.aiMenuBarWindow = .weekly
+        fresh.aiMenuBarWindow = .fiveHour
         fresh.aiMenuBarTopSlot = .fiveHourPercent
         fresh.aiMenuBarBottomSlot = .weeklyPercent
         fresh.automaticAIUsageEnabled = false
@@ -2093,7 +2193,7 @@ final class UtilityPanelTests: XCTestCase {
 
         let restored = Monitor(defaults: defaults, database: db)
         XCTAssertEqual(restored.aiMenuBarProvider, .openAI)
-        XCTAssertEqual(restored.aiMenuBarWindow, .weekly)
+        XCTAssertEqual(restored.aiMenuBarWindow, .fiveHour)
         XCTAssertEqual(restored.aiMenuBarTopSlot, .fiveHourPercent)
         XCTAssertEqual(restored.aiMenuBarBottomSlot, .weeklyPercent)
         XCTAssertFalse(restored.automaticAIUsageEnabled)

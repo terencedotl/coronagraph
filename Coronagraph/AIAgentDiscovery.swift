@@ -4,6 +4,8 @@ import Foundation
 struct AIAccountReadings: Sendable {
     var openCodeGo: Result<AIUsageSnapshot.Provider, AIAgentDiscovery.QuotaState>?
     var deepSeek: Result<DeepSeekBalance, AIAgentDiscovery.QuotaState>?
+    /// Last successful OpenCode Go reading kept in memory for temporary failures.
+    var cachedOpenCodeGo: AIUsageSnapshot.Provider? = nil
 }
 
 struct DeepSeekBalance: Sendable {
@@ -69,6 +71,9 @@ enum AIAgentDiscovery {
         case invalidKey, keyUnavailable, accessDenied, invalidResponse, rateLimited
         case ready, lastKnown, waitingForData, signInRequired, accountUnsupported
         case unavailable, unreadable, timedOut, paused, notSupported
+
+        /// Temporary request or connectivity failures may keep the last observed quota visible.
+        var isTemporaryFailure: Bool { self == .timedOut || self == .unavailable }
     }
     enum SessionState: String, Sendable { case ready, waitingForData, unreadable, notSupported }
 
@@ -116,8 +121,22 @@ enum AIAgentDiscovery {
         }
 
         private var apiBuckets: [AIUsageSnapshot.Provider] {
-            if case .success(let go) = accounts.openCodeGo { return [go] }
-            return []
+            guard let openCodeGo = accounts.openCodeGo else { return [] }
+            switch openCodeGo {
+            case .success(let go):
+                return [go]
+            case .failure(let issue):
+                guard issue.isTemporaryFailure, let cached = accounts.cachedOpenCodeGo else { return [] }
+                return [cached]
+            }
+        }
+
+        /// Returns the latest successful OpenCode Go reading, including an in-memory fallback.
+        private var openCodeGoProvider: AIUsageSnapshot.Provider? {
+            if let openCodeGo = accounts.openCodeGo, case .success(let provider) = openCodeGo {
+                return provider
+            }
+            return accounts.cachedOpenCodeGo
         }
 
         var subscriptionQuotaProviders: [AIUsageSnapshot.Provider] {
@@ -544,10 +563,15 @@ extension AIAgentDiscovery.Report {
     func carryingForwardQuota(from previous: Self?) -> Self {
         guard let previous else { return self }
         let carried = subscriptionQuotaGroups.flatMap { group -> [AIUsageSnapshot.Provider] in
-            guard group.probeAgent != nil, group.buckets.isEmpty, group.state == .timedOut || group.state == .unavailable else { return [] }
+            guard group.probeAgent != nil, group.buckets.isEmpty, group.state.isTemporaryFailure else { return [] }
             return previous.providers(for: group.provider)
         }
-        guard !carried.isEmpty else { return self }
+        var accounts = accounts
+        if case .failure(let issue) = accounts.openCodeGo, issue.isTemporaryFailure {
+            accounts.cachedOpenCodeGo = previous.openCodeGoProvider
+        } else {
+            accounts.cachedOpenCodeGo = nil
+        }
         return Self(findings: findings, snapshot: .init(providers: snapshot.providers + carried),
                     sessions: sessions, refreshedAt: refreshedAt, accounts: accounts)
     }

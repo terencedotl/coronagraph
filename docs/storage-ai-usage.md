@@ -14,7 +14,7 @@ Review the selected items before confirming cleanup. Compacting the database pre
 
 Select AI Usage in the main window. Choose a date range and currency, then select a point or drag across the cost chart to inspect a time interval. Expand a provider to compare sessions, agents, models and projects. Costs are estimates based on local usage records. A provider's remaining subscription allowance and account balance come from separate sources.
 
-In **Settings → AI**, enable automatic reading and choose a provider, quota window and the contents of the two menu bar lines. In **Settings → Display**, show AI alongside the system metrics. The default shows remaining percentage and a reset countdown. Auto compares subscription windows. The five-hour, weekly and monthly options select a specific window when available.
+In **Settings → AI**, enable automatic reading and choose a provider, quota window and the contents of the two menu bar lines. In **Settings → Display**, show AI alongside the system metrics. The default shows remaining percentage and a reset countdown. By default, Auto compares subscription windows and shows the one with the lowest remaining percentage; the five-hour, weekly and monthly options select a specific window when available.
 
 In the popover, select **AI** to see remaining allowance bars and reset times. Longer windows with a known duration can show a pace marker. Reset cards appear only when reported. Expired percentages disappear until the next update. The main window button opens AI Usage. Use the gear button, `⌘,` or `coronagraph://settings` to open Settings.
 
@@ -31,7 +31,7 @@ With **Automatically Read AI Quotas** enabled, Coronagraph sends authenticated H
 - [OpenCode Go](https://opencode.ai/docs/console/go/#usage) uses `https://opencode.ai/inference/go/v1/usage`. Use a key covered by Go. The five-hour, weekly and monthly bars show 100% minus the reported usage, with the provider’s reset times. Go participates in automatic selection and can be pinned. These readings do not establish local session costs or historical usage.
 - [DeepSeek](https://api-docs.deepseek.com/api/get-user-balance/) uses `https://api.deepseek.com/user/balance`. The popover shows the available balance for each reported currency. The main window splits it into topped-up and promotional balances. The app flags insufficient funds when the provider reports that API calls are unavailable. These amounts stay in their original currencies and are excluded from subscription percentages and estimated costs.
 
-An invalid key or access denial appears on the corresponding account. Check the key and its permissions in Settings. Removing a key stops checks for that service. Both API readings stay in memory and are excluded from saved quota snapshots.
+An invalid key or access denial appears on the corresponding account. Check the key and its permissions in Settings. Removing a key stops checks for that service. Both API readings stay in memory and are excluded from saved quota snapshots. A timeout or temporary connection failure while reading OpenCode Go keeps showing its last successful in-memory quota, with the original observation time, until a new reading succeeds.
 
 ### AI quota refresh and menu bar selection
 
