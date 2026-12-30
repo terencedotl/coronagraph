@@ -7,7 +7,7 @@ if [ "$(git rev-parse --show-toplevel 2>/dev/null || true)" = "$(pwd -P)" ] &&
    git rev-parse --verify HEAD >/dev/null 2>&1; then
     # The initial source commit already represents the base version.
     count=$(git rev-list --first-parent --count HEAD -- \
-        Coronagraph CoronagraphActivity Shared Coronagraph.xcodeproj tools/version-info.sh)
+        Coronagraph CoronagraphActivity Shared Coronagraph.xcodeproj tools/version-info.sh .github/workflows/publish-npm.yml)
     changes=$((count - 1))
 else
     echo "warning: Missing full Coronagraph history. Using the project's base version."

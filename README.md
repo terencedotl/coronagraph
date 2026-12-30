@@ -114,7 +114,7 @@ Scripts and agents can query recordings through the [CLI and local HTTP API](doc
 
 ## Build and test
 
-Open **Coronagraph → About Coronagraph** to check the version and build number. The initial commit corresponds to 0.1.0 (build 1). Each subsequent first-parent commit that changes the app, extension, shared resources, Xcode project or version script increments the patch and build numbers by one. Rebuilding the same commit keeps the same version. Shallow clones and source archives use the base version.
+Open **Coronagraph → About Coronagraph** to check the version and build number. The initial commit corresponds to 0.1.0 (build 1). Each subsequent first-parent commit that changes the app, extension, shared resources, Xcode project, version script or npm publishing workflow increments the patch and build numbers by one. Rebuilding the same commit keeps the same version. Shallow clones and source archives use the base version.
 
 ```sh
 swift test

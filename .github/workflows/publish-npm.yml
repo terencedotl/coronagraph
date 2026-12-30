@@ -1,0 +1,54 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.ref_type == 'tag' && !github.event.release.prerelease && !github.event.release.draft
+    runs-on: ubuntu-latest
+    environment: npm
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Verify the release archive against the tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$GITHUB_SHA" > source.json
+          jq -e --arg tag "$GITHUB_REF_NAME" --arg repo "$GITHUB_REPOSITORY" '
+            (.private != true) and ("v" + .version == $tag) and
+            (.repository.url == "git+https://github.com/" + $repo + ".git") and
+            ((.publishConfig.access // "public") == "public") and
+            ((.publishConfig.registry // "https://registry.npmjs.org/") == "https://registry.npmjs.org/") and
+            ((.publishConfig.tag // "latest") == "latest")
+          ' source.json
+          file=$(jq -er '(.name | ltrimstr("@") | gsub("/"; "-")) + "-" + .version + ".tgz"' source.json)
+          jq -e --arg file "$file" --arg tag "$GITHUB_REF_NAME" '
+            .release | select(.tag_name == $tag) | .assets[] |
+            select(.name == $file and .state == "uploaded")
+          ' "$GITHUB_EVENT_PATH" > asset.json
+          id=$(jq -er '.id | numbers' asset.json)
+          digest=$(jq -er '.digest | select(test("^sha256:[a-f0-9]{64}$"))' asset.json)
+          gh api -H 'Accept: application/octet-stream' \
+            "repos/$GITHUB_REPOSITORY/releases/assets/$id" > package.tgz
+          echo "${digest#sha256:}  package.tgz" | sha256sum -c -
+          tar -xOzf package.tgz package/package.json | jq -se --slurpfile source source.json '. == $source'
+          echo "Verified $file ($digest)"
+
+      - name: Publish the verified archive with npm provenance
+        run: npm publish ./package.tgz --ignore-scripts --access public --provenance --registry=https://registry.npmjs.org/
