@@ -125,8 +125,8 @@ struct QuotaEffectFrame: View {
                 let head = CGPoint(x: x + offset * dx, y: y + offset * dy)
                 let length = hypot(dx, dy) * min(age, bright ? 0.69 : 0.45)
                 let warm = i.isMultiple(of: 3)
-                let tint = warm ? Color(red: 0.95, green: 0.53, blue: 0.22) : Color(red: 0.28, green: 0.58, blue: 0.83)
-                let edge = warm ? Color(red: 0.84, green: 0.37, blue: 0.20) : Color(red: 0.24, green: 0.75, blue: 0.65)
+                let tint = warm ? Color(red: 0.68, green: 0.64, blue: 0.58) : Color(red: 0.55, green: 0.61, blue: 0.68)
+                let edge = warm ? Color(red: 0.50, green: 0.48, blue: 0.45) : Color(red: 0.45, green: 0.48, blue: 0.52)
                 let light = bright ? 1 : 0.52 + 0.4 * intensity
                 let flare = exp(-pow((age - 0.7) / 0.095, 2))
                 let core = light * (1.34 + 0.58 * flare)
