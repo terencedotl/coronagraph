@@ -162,11 +162,15 @@ final class QuotaEffectTests: XCTestCase {
     @MainActor func testAllEffectsDrawDistinctTransientFrames() throws {
         func pixels(_ effect: QuotaEffect, at t: Double) throws -> Data {
             let renderer = ImageRenderer(content: QuotaEffectFrame(effect: effect, elapsed: t).frame(width: 480, height: 270))
+            // Compare the same gradients in a fixed linear color space.
+            renderer.colorMode = .linear
             let image = try XCTUnwrap(renderer.cgImage)
             let context = try XCTUnwrap(CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8,
                                                   bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(),
                                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
-            context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+            let bounds = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+            context.clear(bounds)
+            context.draw(image, in: bounds)
             let bytes = try XCTUnwrap(context.data).assumingMemoryBound(to: UInt8.self)
             return Data(stride(from: 3, to: context.bytesPerRow * image.height, by: 4).map { bytes[$0] })
         }
@@ -177,6 +181,7 @@ final class QuotaEffectTests: XCTestCase {
             XCTAssertTrue(visible.contains(0), effect.rawValue)
             XCTAssertTrue(unique.insert(visible).inserted, effect.rawValue)
             XCTAssertFalse(try pixels(effect, at: 0.38) == visible, effect.rawValue)
+            XCTAssertEqual(try pixels(effect, at: 0.84), visible, effect.rawValue)
             XCTAssertTrue(try pixels(effect, at: QuotaEffectFrame.duration).allSatisfy { $0 == 0 }, effect.rawValue)
         }
     }

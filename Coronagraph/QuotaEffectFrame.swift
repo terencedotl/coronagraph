@@ -106,23 +106,72 @@ struct QuotaEffectFrame: View {
         }
 
         func meteors() {
+            let radiant = CGPoint(x: width * 1.32, y: -height * 0.62)
             var scatter = Scatter()
-            for i in 0..<24 {
-                let start = scatter.next() * 1.25
-                let x = width * ((Double(i) + scatter.next()) / 24) + 245
-                let y = height * scatter.next() * 0.43
-                let size = 0.5 + scatter.next()
-                let progress = (t - start) / (0.46 + 0.29 * size)
-                guard progress > 0, progress < 1 else { continue }
-                let tint = i.isMultiple(of: 5) ? gold : ice
-                let fade = sin(.pi * progress)
-                let head = CGPoint(x: x - 500 * progress, y: y + 404 * progress)
-                let tail = CGPoint(x: head.x + 182 * size * fade, y: head.y - 147 * size * fade)
-                let path = Path { $0.move(to: tail); $0.addLine(to: head) }
-                let trail = Gradient(colors: [.clear, tint.opacity(0.72 * fade), tint.opacity(fade), .white.opacity(fade)])
-                context.stroke(path, with: .linearGradient(trail, startPoint: tail, endPoint: head), lineWidth: 2.8 * size)
-                glow(head, 21 * size, tint.opacity(fade))
-                glow(head, 5 * size, .white.opacity(fade))
+            for i in 0..<22 {
+                let bright = i.isMultiple(of: 7)
+                let start = (Double(i) + scatter.next()) * 0.065
+                let x = width * (0.06 + scatter.next() * 0.88)
+                let y = height * (0.15 + scatter.next() * 0.55)
+                let flight = (bright ? 0.5 : 0.32) + scatter.next() * 0.24
+                let span = (bright ? 0.32 : 0.12) + scatter.next() * 0.16
+                let intensity = pow(scatter.next(), 1.5)
+                let age = (t - start) / flight
+                guard age > 0, age < 1.6 else { continue }
+
+                // Project each path away from a common radiant outside the display.
+                let dx = (x - radiant.x) * span, dy = (y - radiant.y) * span
+                let offset = min(1, age) - 0.55
+                let head = CGPoint(x: x + offset * dx, y: y + offset * dy)
+                let length = hypot(dx, dy) * min(age, bright ? 0.69 : 0.45)
+                let warm = i.isMultiple(of: 3)
+                let tint = warm ? Color(red: 0.95, green: 0.53, blue: 0.22) : Color(red: 0.28, green: 0.58, blue: 0.83)
+                let edge = warm ? Color(red: 0.84, green: 0.37, blue: 0.20) : Color(red: 0.24, green: 0.75, blue: 0.65)
+                let light = bright ? 1 : 0.52 + 0.4 * intensity
+                let flare = exp(-pow((age - 0.7) / 0.095, 2))
+                let core = light * (1.34 + 0.58 * flare)
+                var wake = context
+                wake.translateBy(x: head.x, y: head.y)
+                wake.rotate(by: .radians(atan2(dy, dx)))
+                let decay = pow(min(1, (1.6 - age) / 0.8), bright ? 3 : 6)
+                wake.opacity *= light * min(1, age * 4) * decay
+
+                // Leave a diffuse train in place as the white core burns out.
+                var haze = wake
+                haze.translateBy(x: -length * 0.32, y: 0)
+                haze.scaleBy(x: length * 0.42, y: core * 6)
+                let cloud = Gradient(colors: [tint.opacity(0.25), tint.opacity(0.065), tint.opacity(0)])
+                haze.fill(Path(ellipseIn: CGRect(x: -1, y: -1, width: 2, height: 2)),
+                          with: .radialGradient(cloud, center: .zero, startRadius: 0, endRadius: 1))
+
+                func streak(_ radius: Double, _ colors: [Color]) {
+                    let tail = CGPoint(x: -length, y: 0)
+                    var path = Path()
+                    path.move(to: tail)
+                    path.addQuadCurve(to: .zero, control: CGPoint(x: -length * 0.07, y: -2 * radius))
+                    path.addQuadCurve(to: tail, control: CGPoint(x: -length * 0.07, y: 2 * radius))
+                    wake.fill(path, with: .linearGradient(Gradient(colors: colors), startPoint: tail, endPoint: .zero))
+                }
+                streak(core * 2.5, [.clear, edge.opacity(0.14), tint.opacity(0.23), tint.opacity(0.56)])
+                streak(core, [.clear, edge.opacity(0.85), tint, tint])
+                guard age < 1 else { continue }
+                let flash = min(1, age * 5, (1 - age) * 6)
+                wake.opacity *= flash
+                streak(core * 0.75, [.clear, .white.opacity(0.3), .white, .white])
+                glow(head, (4 + 10 * flare) * light, tint.opacity(0.64 * flash * light))
+                glow(head, 2 * core, .white.opacity(flash))
+                guard bright else { continue }
+                for j in 0..<4 {
+                    let life = (age - 0.46 - Double(j) * 0.075) / 0.29
+                    guard life > 0, life < 1 else { continue }
+                    let lag = 52 * life * life
+                    let drift = (j.isMultiple(of: 2) ? 8.0 : -8.0) * life
+                    let spark = Path { p in
+                        p.move(to: CGPoint(x: -lag, y: drift))
+                        p.addLine(to: CGPoint(x: -lag - 8, y: drift))
+                    }
+                    wake.stroke(spark, with: .color(.white.opacity(sin(.pi * life) * 0.82)), lineWidth: 1.2)
+                }
             }
         }
 
