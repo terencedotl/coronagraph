@@ -387,6 +387,34 @@
 			"isa" = "PBXBuildFile";
 			"productRef" = 7B504C53000000000000008A /* ChronoPicker */;
 		};
+		D60A25C45E00407E00000101 /* QuotaEffects.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = D60A25C45E00407E00000100 /* QuotaEffects.swift */;
+		};
+		D60A25C45E00407E00000102 /* QuotaEffects.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = D60A25C45E00407E00000100 /* QuotaEffects.swift */;
+		};
+		D60A25C45E00407E00000103 /* QuotaEffects.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = D60A25C45E00407E00000100 /* QuotaEffects.swift */;
+		};
+		D60A25C45E00407E00000201 /* QuotaEffectFrame.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = D60A25C45E00407E00000200 /* QuotaEffectFrame.swift */;
+		};
+		D60A25C45E00407E00000202 /* QuotaEffectFrame.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = D60A25C45E00407E00000200 /* QuotaEffectFrame.swift */;
+		};
+		D60A25C45E00407E00000203 /* QuotaEffectFrame.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = D60A25C45E00407E00000200 /* QuotaEffectFrame.swift */;
+		};
+		D60A25C45E00407E00000303 /* QuotaEffectTests.swift in Sources */ = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = D60A25C45E00407E00000300 /* QuotaEffectTests.swift */;
+		};
 		7B504C53000000000000008D /* TrafficAlerts.swift in Sources */ = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = 7B504C53000000000000008C /* TrafficAlerts.swift */;
@@ -711,6 +739,24 @@
 			"path" = "AppIcon.icon";
 			"sourceTree" = "<group>";
 		};
+		D60A25C45E00407E00000100 /* QuotaEffects.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "QuotaEffects.swift";
+			"sourceTree" = "<group>";
+		};
+		D60A25C45E00407E00000200 /* QuotaEffectFrame.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "QuotaEffectFrame.swift";
+			"sourceTree" = "<group>";
+		};
+		D60A25C45E00407E00000300 /* QuotaEffectTests.swift */ = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "QuotaEffectTests.swift";
+			"sourceTree" = "<group>";
+		};
 		7B504C53000000000000008C /* TrafficAlerts.swift */ = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -758,6 +804,8 @@
 			"children" = (
 				7B504C530000000000000001 /* Dashboard.swift */,
 				7B504C53000000000000008C /* TrafficAlerts.swift */,
+				D60A25C45E00407E00000100 /* QuotaEffects.swift */,
+				D60A25C45E00407E00000200 /* QuotaEffectFrame.swift */,
 				7B504C53000000000000006F /* HardwareDetails.swift */,
 				7B504C530000000000000072 /* StatisticsWindow.swift */,
 				CE1200000000000000000400 /* StorageUtilities.swift */,
@@ -816,6 +864,7 @@
 				7B504C530000000000000061 /* ApplicationResourceTests.swift */,
 				CE1200000000000000000600 /* StorageAndProcessTests.swift */,
 				CE1200000000000000000300 /* UtilityPanelTests.swift */,
+				D60A25C45E00407E00000300 /* QuotaEffectTests.swift */,
 			);
 			"sourceTree" = "<group>";
 			"path" = "CoronagraphTests";
@@ -1050,6 +1099,8 @@
 			"files" = (
 				7B504C53000000000000001D /* Dashboard.swift in Sources */,
 				7B504C53000000000000008D /* TrafficAlerts.swift in Sources */,
+				D60A25C45E00407E00000101 /* QuotaEffects.swift in Sources */,
+				D60A25C45E00407E00000201 /* QuotaEffectFrame.swift in Sources */,
 				7B504C530000000000000070 /* HardwareDetails.swift in Sources */,
 				7B504C530000000000000073 /* StatisticsWindow.swift in Sources */,
 				CE1200000000000000000410 /* StorageUtilities.swift in Sources */,
@@ -1094,6 +1145,8 @@
 			"files" = (
 				7B504C530000000000000037 /* Dashboard.swift in Sources */,
 				7B504C53000000000000008E /* TrafficAlerts.swift in Sources */,
+				D60A25C45E00407E00000102 /* QuotaEffects.swift in Sources */,
+				D60A25C45E00407E00000202 /* QuotaEffectFrame.swift in Sources */,
 				7B504C530000000000000071 /* HardwareDetails.swift in Sources */,
 				7B504C530000000000000074 /* StatisticsWindow.swift in Sources */,
 				CE1200000000000000000420 /* StorageUtilities.swift in Sources */,
@@ -1139,6 +1192,9 @@
 				CE1200000000000000000310 /* UtilityPanelTests.swift in Sources */,
 				7B504C530000000000000082 /* Dashboard.swift in Sources */,
 				7B504C53000000000000008F /* TrafficAlerts.swift in Sources */,
+				D60A25C45E00407E00000103 /* QuotaEffects.swift in Sources */,
+				D60A25C45E00407E00000203 /* QuotaEffectFrame.swift in Sources */,
+				D60A25C45E00407E00000303 /* QuotaEffectTests.swift in Sources */,
 				7B504C530000000000000083 /* HardwareDetails.swift in Sources */,
 				7B504C530000000000000084 /* Monitor.swift in Sources */,
 				7B504C530000000000000085 /* LiveActivity.swift in Sources */,

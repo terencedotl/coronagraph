@@ -41,6 +41,14 @@ The cache contains only provider and bucket metadata, quota windows, remaining p
 
 Automatic selection outlines the bucket with the lowest remaining percentage for the configured window. Click a card or focus it and press Space to pin that bucket, including the one currently selected automatically. A stronger accent border, tinted background and pin mark the selection. Antigravity model groups have separate cards. A missing pinned bucket shows unavailable data until it returns. The menu bar and Settings preview use the same selection and line settings. Choosing a provider in Settings clears the bucket pin and follows the lowest eligible bucket for that provider. Choose Auto to compare providers again. The main analytics window keeps its grouped quota cards read-only.
 
+### Quota reset effects
+
+Open **Settings → AI → Quota Reset Effects**. Choose a style and click **Preview Effect** to try it without changing quota data or contacting a provider. Corona is preselected. Random picks a style for each playback. The transparent overlay lasts two seconds on the display containing the pointer and lets clicks pass through. Turn on **Reduce Motion** in macOS to pause both previews and automatic playback.
+
+Automatic playback is off by default. Enable **Automatically Read AI Quotas** and choose **On quota reset** to play when a new subscription window restores quota. **Only after running out** also requires the last valid remaining percentage to be zero. The menu bar provider, pinned model group and window narrow the scope. Auto includes every matching subscription, even when the menu bar displays only the lowest percentage. Account balances and reset card counts do not trigger effects.
+
+Coronagraph compares readings for the same provider, group and window. The previous reset time must have passed by the time of the new observation, the new reset time must be in the future, and the remaining percentage must have increased. Several resets in one check produce one effect. Cached snapshots, failed checks and the countdown reaching zero cannot trigger playback on their own. The first valid reading after launch, wake or re-enabling quota checks establishes a baseline. For local status files, playback can occur only after a new observation is recorded.
+
 ### Local usage sources
 
 Codex and Antigravity use their existing CLI sign-ins for quota checks. Pi reads local session records. To capture Claude Code status line usage, pass the status line JSON to the included script and keep the output in your own account.

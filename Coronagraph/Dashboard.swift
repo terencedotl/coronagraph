@@ -2028,6 +2028,7 @@ private struct ProviderAPIKeySettings: View {
 
 struct MonitorSettings: View {
     @Bindable var monitor: Monitor
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var resetWindowLayouts: () -> Void
     var quit: () -> Void
     @State private var mode: ProxyConfiguration.Mode
@@ -2206,6 +2207,36 @@ struct MonitorSettings: View {
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
                                 .strokeBorder(Color.primary.opacity(0.1), lineWidth: 0.5)
                         )
+                }
+            }
+            Section {
+                Picker("Play", selection: $monitor.quotaEffectTrigger) {
+                    Text("关闭").tag(QuotaEffectTrigger.off)
+                    Text("On quota reset").tag(QuotaEffectTrigger.replenished)
+                    Text("Only after running out").tag(QuotaEffectTrigger.exhausted)
+                }
+                .disabled(!monitor.automaticAIUsageEnabled || reduceMotion)
+                Picker("Effect", selection: $monitor.quotaEffect) {
+                    ForEach(QuotaEffect.allCases, id: \.self) { effect in
+                        Text(verbatim: L10n.text(effect.rawValue)).tag(Optional(effect))
+                    }
+                    Text("Random").tag(nil as QuotaEffect?)
+                }
+                Button {
+                    monitor.playQuotaEffect()
+                } label: {
+                    Label("Preview Effect", systemImage: "play.fill")
+                }
+                .disabled(reduceMotion)
+            } header: {
+                Text("Quota Reset Effects")
+            } footer: {
+                if reduceMotion {
+                    Text("Effects are paused while Reduce Motion is on.")
+                } else if !monitor.automaticAIUsageEnabled {
+                    Text("Turn on automatic quota checks to play effects on reset.")
+                } else {
+                    Text("Effects follow the menu bar provider, pinned group, and quota window. Auto includes all matching quotas.")
                 }
             }
         }

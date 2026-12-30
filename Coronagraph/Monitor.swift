@@ -519,6 +519,7 @@ final class Monitor {
                 defaults.set(automaticAIUsageEnabled, forKey: "automaticAIUsageEnabled")
             }
             if !automaticAIUsageEnabled {
+                clearQuotaEffects()
                 aiQuotaReport = nil
                 AIQuotaSnapshotCache.store(nil, in: defaults)
             }
@@ -572,6 +573,17 @@ final class Monitor {
         )
     }
 
+    var quotaEffectTrigger: QuotaEffectTrigger {
+        didSet {
+            defaults.set(quotaEffectTrigger.rawValue, forKey: "quotaEffectTrigger")
+            if quotaEffectTrigger == .off { showQuotaEffect?(nil) }
+        }
+    }
+    var quotaEffect: QuotaEffect? {
+        didSet { defaults.set(quotaEffect?.rawValue ?? "random", forKey: "quotaEffect") }
+    }
+    @ObservationIgnored var showQuotaEffect: ((QuotaEffect?) -> Void)?
+    @ObservationIgnored private var quotaResets = QuotaResetTracker()
     private(set) var aiQuotaReport: AIAgentDiscovery.Report?
     private(set) var aiQuotaManualRefreshInProgress = false
     private(set) var aiQuotaNextRefresh: Date?
@@ -652,6 +664,9 @@ final class Monitor {
         popoverTabOrder = PopoverTab.restoredOrder(defaults.stringArray(forKey: "popoverTabOrder") ?? [])
         let aiUsageEnabled = defaults.object(forKey: "automaticAIUsageEnabled") as? Bool ?? true
         automaticAIUsageEnabled = aiUsageEnabled
+        quotaEffectTrigger = defaults.string(forKey: "quotaEffectTrigger").flatMap(QuotaEffectTrigger.init(rawValue:)) ?? .off
+        let savedEffect = defaults.string(forKey: "quotaEffect")
+        quotaEffect = savedEffect == "random" ? nil : (savedEffect.flatMap(QuotaEffect.init(rawValue:)) ?? .corona)
         let provider = defaults.string(forKey: "aiMenuBarProvider").flatMap(AIMenuBarProviderSource.init(rawValue:)) ?? .automatic
         aiMenuBarWindow = defaults.string(forKey: "aiMenuBarWindow").flatMap(AIMenuBarWindowPreference.init(rawValue:)) ?? .automatic
         aiMenuBarTopSlot = defaults.string(forKey: "aiMenuBarTopSlot").flatMap(AIMenuBarSlotContent.init(rawValue:)) ?? .remainingPercent
@@ -852,11 +867,22 @@ final class Monitor {
         }
     }
 
-    func updateAIQuotaReport(_ report: AIAgentDiscovery.Report?) {
+    func playQuotaEffect() {
+        showQuotaEffect?(quotaEffect ?? QuotaEffect.allCases.randomElement() ?? .corona)
+    }
+
+    private func clearQuotaEffects() {
+        quotaResets = QuotaResetTracker()
+        showQuotaEffect?(nil)
+    }
+
+    func updateAIQuotaReport(_ report: AIAgentDiscovery.Report?, now: Date = .now) {
         guard automaticAIUsageEnabled else { return }
+        let play = quotaResets.accept(report, selection: aiMenuBarConfiguration, trigger: quotaEffectTrigger, now: now)
         aiQuotaReport = report?.carryingForwardQuota(from: aiQuotaReport)
         AIQuotaSnapshotCache.store(aiQuotaReport, in: defaults)
         updatePlacement?()
+        if play { playQuotaEffect() }
     }
 
     func saveAIKey(_ key: String, for service: AIAccountService) async throws {
@@ -867,6 +893,7 @@ final class Monitor {
         aiQuotaManualRefreshInProgress = false
         switch service {
         case .openCodeGo:
+            quotaResets.forget(.openCodeGo)
             aiQuotaReport?.accounts.openCodeGo = nil
             aiQuotaReport?.accounts.cachedOpenCodeGo = nil
         case .deepSeek: aiQuotaReport?.accounts.deepSeek = nil
@@ -1016,6 +1043,7 @@ final class Monitor {
 
     func suspend() {
         isMonitoring = false
+        clearQuotaEffects()
         trafficAlerts.interrupt()
         refreshAIQuotaPolling()
         resourceTask?.cancel()

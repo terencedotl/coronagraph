@@ -84,6 +84,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotifica
     }
 
     func applicationDidChangeScreenParameters(_ notification: Notification) {
+        monitor.showQuotaEffect?(nil)
         surface?.updatePlacement()
         surface?.ensureWindowsReachable()
     }
@@ -157,7 +158,8 @@ final class MonitorSurface: NSObject, NSPopoverDelegate, NSWindowDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let popover = NSPopover()
     private weak var popoverAnchor: NSButton?
-    private let notch = NotchPanel(
+    private let quotaEffects = QuotaEffectPresenter()
+    private let notch = PassivePanel(
         contentRect: NSRect(x: 0, y: 0, width: 302, height: 28),
         styleMask: [.borderless, .nonactivatingPanel],
         backing: .buffered, defer: false
@@ -180,6 +182,9 @@ final class MonitorSurface: NSObject, NSPopoverDelegate, NSWindowDelegate {
         self.monitor = monitor
         super.init()
         L10n.shared.language = monitor.appLanguage
+        monitor.showQuotaEffect = { [weak self] effect in self?.quotaEffects.show(effect) }
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(motionChanged),
+            name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil)
         monitor.updateLanguage = { [weak self] language in
             L10n.shared.language = language
             self?.installMainMenu()
@@ -265,6 +270,10 @@ final class MonitorSurface: NSObject, NSPopoverDelegate, NSWindowDelegate {
             return false
         }
         return true
+    }
+
+    @objc private func motionChanged() {
+        if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion { quotaEffects.show(nil) }
     }
 
     func setSleeping(_ value: Bool) {
@@ -685,11 +694,6 @@ final class MonitorSurface: NSObject, NSPopoverDelegate, NSWindowDelegate {
             }
         }
     }
-}
-
-private final class NotchPanel: NSPanel {
-    override var canBecomeKey: Bool { false }
-    override var canBecomeMain: Bool { false }
 }
 
 private final class PassiveHostingView: NSHostingView<StatusMetrics> {

@@ -59,6 +59,8 @@ Command-1 打开主窗口，Command-2 打开独立实时详情。Command-W 关�
 
 要查看 [OpenCode Go 额度与 DeepSeek 余额](docs/storage-ai-usage.md#official-account-apis)，请在 **设置 → 提供商** 中点击「添加提供商…」，添加 OpenAI API、Anthropic API、Google Gemini API、xAI API、DeepSeek、OpenRouter API、Mistral API、Groq API、Together API 或 OpenCode Go。只有从本机 Codex、Claude Code、Antigravity 配置自动检测到或在此手动添加的提供商才会显示在列表中。右键提供商可从列表中移除，不会删除已保存的密钥或本机登录；之后可在「添加提供商…」中恢复显示。将对应 API 密钥保存到 macOS 钥匙串，并在 **设置 → AI** 中打开「自动读取 AI 额度」。已保存的密钥在密钥输入框中以固定长度的密码占位符显示。AI 小窗和主窗口会显示 Go 的 5 小时、每周、每月额度，以及 DeepSeek 按原币种列出的账户余额。菜单栏仅比较订阅额度的剩余百分比。
 
+在 **设置 → AI → 额度重置特效** 中，可选择**日冕**（默认样式）、**流星雨**、**星座连线**、**彩带**、**烟花**或**随机**。即使未开启额度读取，也可以点击**预览特效**。自动播放默认关闭。开启「自动读取 AI 额度」后，可将播放时机设为「额度重置时」或「仅在用尽后恢复时」。新读数确认额度进入下一周期且剩余比例增加后，特效会在鼠标所在的屏幕上播放两秒。macOS 开启「减少动态效果」时暂停所有特效。详见[重置判断与触发范围](docs/storage-ai-usage.md#quota-reset-effects)。
+
 | 模块 | 趋势图 | 应用明细 |
 | --- | --- | --- |
 | CPU | 整机使用率；主窗口可切换每分钟 CPU 时间 | 实时 CPU 使用率、功耗；历史累计 CPU 时间、能耗及采样平均 CPU 使用率 |

@@ -88,6 +88,11 @@ struct AIMenuBarConfiguration: Equatable, Sendable {
     /// Quota bucket pinned from a popover card, such as `"antigravity:Claude Models"`.
     /// Only honored while `provider` is pinned to the bucket's owner; `nil` follows the lowest bucket.
     var bucketID: String? = nil
+
+    func includes(_ bucket: AIUsageSnapshot.Provider) -> Bool {
+        guard let target = provider.canonicalProvider else { return true }
+        return bucket.provider == target && (bucketID == nil || bucketID == bucket.id)
+    }
 }
 
 /// Formatted two-line readout rendered inside the unified menu bar and Settings preview.
@@ -289,10 +294,7 @@ enum AIMenuBarFormatting {
 
     private static func scopedBuckets(in report: AIAgentDiscovery.Report,
                                       configuration: AIMenuBarConfiguration) -> [AIUsageSnapshot.Provider] {
-        report.subscriptionQuotaProviders.filter { bucket in
-            guard let target = configuration.provider.canonicalProvider else { return true }
-            return bucket.provider == target && (configuration.bucketID == nil || configuration.bucketID == bucket.id)
-        }.sorted { lhs, rhs in
+        report.subscriptionQuotaProviders.filter(configuration.includes).sorted { lhs, rhs in
             let lr = providerRank(lhs.provider), rr = providerRank(rhs.provider)
             return lr == rr ? lhs.id < rhs.id : lr < rr
         }
